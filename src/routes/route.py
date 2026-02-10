@@ -12,15 +12,17 @@ def auth():
     email = data.get('email')
     password = data.get('password')
     phone_number = data.get('phone_number')
+    ghanian_number = data.get('ghanian_number')
 
     service = RegistrationService()
-    registration = service.validate_user(name, email,password,phone_number)
+    registration = service.validate_user(name, email,password,phone_number, ghanian_number)
 
     data = {
         "name": registration.name,
         "email": registration.email,
         "password": registration.password,
-        "phone_number": registration.phone_number
+        "phone_number": registration.phone_number,
+        "ghanian_number": registration.ghanian_number,
     }
     if not registration:
         return jsonify({'message': 'Invalid credentials'}), 401

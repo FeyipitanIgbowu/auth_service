@@ -8,6 +8,7 @@ class Registration(db.Model):
     email = db.Column(db.String, unique=True, nullable=False)
     password = db.Column(db.String, nullable=False)
     phone_number = db.Column(db.String, nullable=False)
+    ghanian_number = db.Column(db.String, nullable=False)
 
 
 
